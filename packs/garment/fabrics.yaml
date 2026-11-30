@@ -1,0 +1,23 @@
+# Material library. trust: candidate = typical values, not measured on a real swatch.
+# Promote to verified after measuring weight, width and stretch yourself.
+cotton_jersey_180:
+  name: cotton single jersey, about 180 g/m2
+  width_cm: 150
+  stretch: 0.40        # crosswise stretch before it resists, as a fraction
+  weight_gsm: 180
+  frays: false         # raw cut edges are acceptable
+  trust: candidate
+cotton_jersey_240:
+  name: heavyweight cotton single jersey, about 240 g/m2
+  width_cm: 150
+  stretch: 0.30
+  weight_gsm: 240
+  frays: false
+  trust: candidate
+french_terry_320:
+  name: cotton french terry (sweatshirt knit), about 320 g/m2
+  width_cm: 150
+  stretch: 0.25
+  weight_gsm: 320
+  frays: false
+  trust: candidate

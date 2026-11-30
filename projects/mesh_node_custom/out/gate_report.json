@@ -1,0 +1,139 @@
+{
+  "project": "mesh_node_custom",
+  "spec_state": "draft",
+  "spec_sha256": "914605b2d068f2a7bfec4906a1b9ae8fafc62124ee493daebd55c33b0cbc8656",
+  "passed": true,
+  "criteria": [
+    {
+      "id": "no_collisions",
+      "stage": "static",
+      "metric": "collision_count",
+      "op": "==",
+      "value": 0,
+      "got": 0,
+      "status": "pass"
+    },
+    {
+      "id": "parts_clearance",
+      "stage": "static",
+      "metric": "min_part_clearance_mm",
+      "op": ">=",
+      "value": 1.0,
+      "got": 1.499999999999993,
+      "status": "pass"
+    },
+    {
+      "id": "assembly_order_works",
+      "stage": "static",
+      "metric": "blocked_removals",
+      "op": "==",
+      "value": 0,
+      "got": 0,
+      "status": "pass"
+    },
+    {
+      "id": "inside_envelope",
+      "stage": "static",
+      "metric": "outer_excess_mm",
+      "op": "<=",
+      "value": 0,
+      "got": -2.0,
+      "status": "pass"
+    },
+    {
+      "id": "thinnest_wall",
+      "stage": "static",
+      "metric": "min_wall_mm",
+      "op": ">=",
+      "value": 1.2,
+      "got": 1.3000000000000007,
+      "status": "pass"
+    },
+    {
+      "id": "total_mass",
+      "stage": "static",
+      "metric": "mass_total_g",
+      "op": "<=",
+      "value": 110,
+      "got": 99.2032622815332,
+      "status": "pass"
+    },
+    {
+      "id": "battery_life",
+      "stage": "model",
+      "metric": "autonomy_days",
+      "op": ">=",
+      "value": 30,
+      "got": 53.42842842842842,
+      "status": "pass"
+    },
+    {
+      "id": "field_link_at_1m",
+      "stage": "model",
+      "metric": "range_field_1m_m",
+      "op": ">=",
+      "value": 1000,
+      "got": 1584.8931924611131,
+      "status": "pass"
+    },
+    {
+      "id": "forest_link_at_1m",
+      "stage": "model",
+      "metric": "range_forest_1m_m",
+      "op": ">=",
+      "value": 200,
+      "got": 244.88504447660577,
+      "status": "pass"
+    }
+  ],
+  "metrics": {
+    "collision_count": 0,
+    "min_part_clearance_mm": 1.499999999999993,
+    "blocked_removals": 0,
+    "outer_excess_mm": -2.0,
+    "min_wall_mm": 1.3000000000000007,
+    "mass_total_g": 99.2032622815332,
+    "plastic_g": 45.2032622815332,
+    "cost_eur": 48,
+    "outer_size_mm": [
+      139.0,
+      34.0,
+      34.0
+    ],
+    "printed_part_count": 2,
+    "custom_pcb_count": 1,
+    "fits_home_printer": true,
+    "autonomy_days": 53.42842842842842,
+    "energy_wh_per_day": 0.15984,
+    "range_field_1m_m": 1584.8931924611131,
+    "range_forest_1m_m": 244.88504447660577,
+    "range_field_ground_m": 158.4893192461113,
+    "range_forest_3m_m": 397.30634883526426
+  },
+  "predictions": [
+    {
+      "metric": "mass_total_g",
+      "value": 99.2032622815332,
+      "measure": "weigh the assembled pod"
+    },
+    {
+      "metric": "plastic_g",
+      "value": 45.2032622815332,
+      "measure": "weigh shell and cap"
+    }
+  ],
+  "notes": [
+    "The PCB is only an outline: no schematic or layout exists yet, and its price is a guess.",
+    "The cap is a plain push fit; a thread or bayonet lock and the cell contacts are not modelled.",
+    "The earlier 60 x 25 mm target cannot hold an 18650 cell; that size needs a smaller battery.",
+    "Sealing is designed in (O-ring groove, membranes) but not tested."
+  ],
+  "artifacts": [
+    "out/shell.step",
+    "out/shell.stl",
+    "out/cap.step",
+    "out/cap.stl",
+    "out/assembly.md",
+    "out/assembly.png"
+  ]
+}

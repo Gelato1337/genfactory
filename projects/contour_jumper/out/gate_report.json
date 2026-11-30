@@ -1,0 +1,185 @@
+{
+  "project": "contour_jumper",
+  "spec_state": "draft",
+  "spec_sha256": "9171c079a5984e44b5db2ca1b7c44378d4cc0eea31b82e20b8a9c7c5756ad975",
+  "passed": true,
+  "criteria": [
+    {
+      "id": "pieces_closed_and_valid",
+      "stage": "static",
+      "metric": "pieces_valid",
+      "op": "==",
+      "value": true,
+      "got": true,
+      "status": "pass"
+    },
+    {
+      "id": "shoulders_match",
+      "stage": "static",
+      "metric": "shoulder_mismatch_cm",
+      "op": "<=",
+      "value": 0.2,
+      "got": 0.0,
+      "status": "pass"
+    },
+    {
+      "id": "side_seams_match",
+      "stage": "static",
+      "metric": "side_seam_mismatch_cm",
+      "op": "<=",
+      "value": 0.2,
+      "got": 0.0,
+      "status": "pass"
+    },
+    {
+      "id": "sleeve_fits_armhole",
+      "stage": "static",
+      "metric": "cap_minus_armhole_cm",
+      "op": "between",
+      "value": [
+        -0.5,
+        1.0
+      ],
+      "got": -7.105427357601002e-15,
+      "status": "pass"
+    },
+    {
+      "id": "chest_ease",
+      "stage": "static",
+      "metric": "chest_ease_cm",
+      "op": "between",
+      "value": [
+        24,
+        32
+      ],
+      "got": 28.0,
+      "status": "pass"
+    },
+    {
+      "id": "head_passes_neck",
+      "stage": "static",
+      "metric": "neck_stretch_margin_cm",
+      "op": ">=",
+      "value": 2,
+      "got": 5.915343072109607,
+      "status": "pass"
+    },
+    {
+      "id": "pieces_fit_fabric_width",
+      "stage": "static",
+      "metric": "widest_piece_cm",
+      "op": "<=",
+      "value": 148,
+      "got": 107.39999999999999,
+      "status": "pass"
+    },
+    {
+      "id": "fabric_budget",
+      "stage": "static",
+      "metric": "fabric_length_cm",
+      "op": "<=",
+      "value": 200,
+      "got": 166.85935289599624,
+      "status": "pass"
+    },
+    {
+      "id": "hood_fits_neckline",
+      "stage": "static",
+      "metric": "hood_neck_mismatch_cm",
+      "op": "<=",
+      "value": 0.5,
+      "got": 7.105427357601002e-15,
+      "status": "pass"
+    },
+    {
+      "id": "seams_close_on_body",
+      "stage": "drape",
+      "metric": "drape_seam_gap_max_cm",
+      "op": "<=",
+      "value": 0.5,
+      "got": 0.046927163682996785,
+      "status": "pass"
+    },
+    {
+      "id": "cloth_not_overstretched",
+      "stage": "drape",
+      "metric": "drape_strain_p95",
+      "op": "<=",
+      "value": 0.2,
+      "got": 0.11563924588144532,
+      "status": "pass"
+    },
+    {
+      "id": "cloth_outside_body",
+      "stage": "drape",
+      "metric": "drape_body_penetration_cm",
+      "op": "<=",
+      "value": 0.1,
+      "got": 0.0,
+      "status": "pass"
+    },
+    {
+      "id": "stays_on_shoulders",
+      "stage": "drape",
+      "metric": "drape_hem_z_min_cm",
+      "op": ">=",
+      "value": 60,
+      "got": 92.08603699818391,
+      "status": "pass"
+    }
+  ],
+  "metrics": {
+    "pieces_valid": true,
+    "shoulder_mismatch_cm": 0.0,
+    "side_seam_mismatch_cm": 0.0,
+    "cap_minus_armhole_cm": -7.105427357601002e-15,
+    "hem_step_at_seams_cm": 0.0,
+    "wave_min_radius_cm": 999.0,
+    "chest_ease_cm": 28.0,
+    "neck_stretch_margin_cm": 5.915343072109607,
+    "fabric_length_cm": 166.85935289599624,
+    "widest_piece_cm": 107.39999999999999,
+    "waves_around_body": 0,
+    "waves_around_sleeve": 0,
+    "sleeve_cap_height_cm": 5.964089053939922,
+    "neckband_cut_length_cm": 0.0,
+    "garment_chest_cm": 124.0,
+    "hood_neck_mismatch_cm": 7.105427357601002e-15,
+    "a4_pages": 21,
+    "drape_seam_gap_max_cm": 0.046927163682996785,
+    "drape_strain_p95": 0.11563924588144532,
+    "drape_strain_max": 0.37778852999824286,
+    "drape_hem_z_min_cm": 92.08603699818391,
+    "drape_body_penetration_cm": 0.0,
+    "drape_vertices": 4443,
+    "drape_triangles": 8400
+  },
+  "predictions": [
+    {
+      "metric": "chest_flat_cm",
+      "value": 62.0,
+      "measure": "lay the sewn garment flat, measure across at the underarms"
+    },
+    {
+      "metric": "fabric_length_cm",
+      "value": 166.85935289599624,
+      "measure": "fabric length actually used"
+    }
+  ],
+  "notes": [
+    "Body measurements are placeholders; replace them before cutting real fabric.",
+    "Fabric 'french_terry_320' is a candidate entry: stretch and width are typical values, not measured.",
+    "The drape is a coarse in-house simulation and leaves out the hood, cuffs, hem band and neckband.",
+    "The hood shape is a generic two-piece hood that has not been sewn or fitted."
+  ],
+  "artifacts": [
+    "out/pattern_A4_tiled.pdf",
+    "out/pattern_full_size.svg",
+    "out/cutting_layout.png",
+    "out/sewing.md",
+    "out/print_body.png",
+    "out/print_sleeve.png",
+    "out/drape.png",
+    "out/drape.obj"
+  ]
+}

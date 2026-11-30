@@ -1,0 +1,47 @@
+name: mesh_node
+pack: hardware
+summary: >
+  Battery-powered LoRa mesh node with a microphone, in a printed two-part case
+  that hangs from a loop with the antenna and microphone port facing down.
+
+printer:
+  bed_mm: 150
+  margin_mm: 5
+  density_g_cm3: 1.24      # PLA
+
+case:
+  wall: 2.0
+  cavity: [85, 32, 34]     # inner length, width, height
+  max_outer: [105, 50, 40] # envelope the finished case must stay inside
+
+power:
+  volts: 3.7
+  battery_wh: 12.2         # one 3.4 Ah 18650
+  usable_fraction: 0.7     # cold and ageing
+  currents_ma:             # daily averages for the lean design
+    mic_and_classifier: 1.5
+    radio_listening: 0.1
+    events_and_heartbeats: 0.2
+
+radio:
+  freq_mhz: 868
+  tx_dbm: 14
+  antenna_gain_dbi: 0
+  sensitivity_dbm: -129    # LoRa spreading factor 9, 125 kHz
+  fade_margin_db: 15
+
+stages: [static, model]
+criteria:
+  - {id: no_collisions,        stage: static, metric: collision_count, op: "==", value: 0}
+  - {id: parts_clearance,      stage: static, metric: min_part_clearance_mm, op: ">=", value: 1.0}
+  - {id: assembly_order_works, stage: static, metric: blocked_removals, op: "==", value: 0}
+  - {id: inside_envelope,      stage: static, metric: outer_excess_mm, op: "<=", value: 0}
+  - {id: body_fits_bed,       stage: static, metric: body_max_dim_mm, op: "<=", value: 145}
+  - {id: lid_fits_bed,         stage: static, metric: lid_max_dim_mm, op: "<=", value: 145}
+  - {id: body_prints_unsupported, stage: static, metric: body_overhang_mm2, op: "<=", value: 40}
+  - {id: lid_prints_unsupported,  stage: static, metric: lid_overhang_mm2, op: "<=", value: 5}
+  - {id: thinnest_wall,        stage: static, metric: min_wall_mm, op: ">=", value: 1.2}
+  - {id: total_mass,           stage: static, metric: mass_total_g, op: "<=", value: 150}
+  - {id: battery_life,         stage: model,  metric: autonomy_days, op: ">=", value: 30}
+  - {id: field_link_at_1m,     stage: model,  metric: range_field_1m_m, op: ">=", value: 1000}
+  - {id: forest_link_at_1m,    stage: model,  metric: range_forest_1m_m, op: ">=", value: 200}

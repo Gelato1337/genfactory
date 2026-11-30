@@ -1,0 +1,157 @@
+# Parts library. Sizes in mm, mass in g.
+# trust: candidate = envelope taken from typical datasheet values, NOT measured.
+# Promote to verified only after measuring the real part with calipers.
+battery_holder_18650:
+  name: 18650 cell in a single-cell holder
+  shape: box
+  size: [77, 21, 20]
+  mass: 53            # holder about 6 g + cell about 47 g
+  trust: candidate
+  price_eur: 6.5
+radio_board:
+  name: nRF52840 + SX1262 dev board on its base board
+  shape: box
+  size: [60, 30, 10]  # includes component height
+  mass: 10
+  trust: candidate
+  price_eur: 22
+mems_mic:
+  name: round MEMS microphone breakout
+  shape: disc
+  diameter: 14
+  thickness: 3
+  mass: 1
+  trust: candidate
+  price_eur: 4
+sma_bulkhead:
+  name: SMA bulkhead pigtail connector
+  shape: disc
+  diameter: 6.2
+  thickness: 12       # length along its axis
+  hole_diameter: 6.5
+  mass: 4
+  trust: candidate
+  price_eur: 2
+antenna_868:
+  name: 868 MHz whip antenna
+  mass: 8
+  trust: candidate
+  price_eur: 4
+
+# ---- found objects: bought housings and structure, used as they come ----
+junction_box_100:
+  name: sealed plastic junction box, about 100 x 68 x 50 mm, with lid and gasket
+  shape: box
+  size: [100, 68, 50]      # outer, without lid
+  cavity: [94, 62, 44]     # usable inside
+  wall: 3
+  mass: 80
+  price_eur: 4
+  found_object: true
+  trust: candidate
+alu_square_tube_15:
+  name: aluminium square tube 15 x 15 x 1.5 mm, sold by the metre
+  kg_per_m: 0.219
+  price_eur_per_m: 6
+  found_object: true
+  trust: candidate
+table_clamp:
+  name: small screw clamp for a table edge
+  mass: 150
+  price_eur: 5
+  found_object: true
+  trust: candidate
+
+# ---- custom-tier parts ----
+cell_18650:
+  name: bare 18650 lithium cell
+  shape: disc
+  diameter: 18.6
+  thickness: 65.2
+  mass: 47
+  price_eur: 5
+  trust: candidate
+node_pcb_custom:
+  name: custom node PCB (radio module, LoRa, 3 microphones, charger); NOT designed yet
+  shape: box
+  size: [72, 17, 5]
+  mass: 6
+  price_eur: 25           # each, in a batch of about 10, a guess
+  trust: candidate
+seal_kit:
+  name: O-ring and three waterproof sound membranes
+  mass: 1
+  price_eur: 3
+  trust: candidate
+carbon_tube_16:
+  name: carbon fibre tube 16 mm outer, 1 mm wall
+  kg_per_m: 0.075
+  price_eur_per_m: 25
+  trust: candidate
+
+# ---- servos and arm electronics ----
+servo_hobby_std:
+  name: standard metal-gear hobby servo (MG996R class), no position read-back
+  size: [40.5, 20, 38]
+  mass: 55
+  stall_nm: 0.92
+  price_eur: 5
+  trust: candidate
+servo_hobby_micro:
+  name: micro metal-gear hobby servo (MG90S class), no position read-back
+  size: [23, 12.2, 29]
+  mass: 14
+  stall_nm: 0.18
+  price_eur: 3
+  trust: candidate
+servo_bus_std:
+  name: serial bus servo with position read-back (STS3215 class, 12 V)
+  size: [45.2, 24.7, 35]
+  mass: 55
+  stall_nm: 2.9
+  price_eur: 20
+  trust: candidate
+servo_bus_micro:
+  name: micro serial bus servo with position read-back
+  size: [32.5, 12, 27]
+  mass: 21
+  stall_nm: 0.44
+  price_eur: 12
+  trust: candidate
+mcu_board:
+  name: microcontroller dev board driving hobby servos
+  mass: 10
+  price_eur: 6
+  trust: candidate
+bus_servo_board:
+  name: USB bus-servo controller board
+  mass: 10
+  price_eur: 12
+  trust: candidate
+psu_5v:
+  name: 5 V 3 A USB-C supply
+  price_eur: 8
+  trust: candidate
+psu_12v:
+  name: 12 V 5 A supply
+  price_eur: 15
+  trust: candidate
+wrist_camera:
+  name: small USB camera module
+  mass: 30
+  price_eur: 25
+  trust: candidate
+printed_beam:
+  name: printed PLA link beam, about 8 x 14 mm section
+  kg_per_m: 0.11
+  price_eur_per_m: 3
+  trust: candidate
+horn_disc_25t:
+  name: 25-tooth metal disc servo horn, 4 x M3 on a 14 mm circle
+  mass: 4
+  price_eur: 1.5
+  trust: candidate
+screw_kit:
+  name: M3 x 8 screws (12) and four wood screws for the base
+  price_eur: 2
+  trust: candidate

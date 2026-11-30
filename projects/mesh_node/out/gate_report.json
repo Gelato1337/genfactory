@@ -1,0 +1,196 @@
+{
+  "project": "mesh_node",
+  "spec_state": "draft",
+  "spec_sha256": "2149a3b35791e71423ebddddb3535c8e80a17d96f110be55b887ba922de6142a",
+  "passed": true,
+  "criteria": [
+    {
+      "id": "no_collisions",
+      "stage": "static",
+      "metric": "collision_count",
+      "op": "==",
+      "value": 0,
+      "got": 0,
+      "status": "pass"
+    },
+    {
+      "id": "parts_clearance",
+      "stage": "static",
+      "metric": "min_part_clearance_mm",
+      "op": ">=",
+      "value": 1.0,
+      "got": 2.0,
+      "status": "pass"
+    },
+    {
+      "id": "assembly_order_works",
+      "stage": "static",
+      "metric": "blocked_removals",
+      "op": "==",
+      "value": 0,
+      "got": 0,
+      "status": "pass"
+    },
+    {
+      "id": "inside_envelope",
+      "stage": "static",
+      "metric": "outer_excess_mm",
+      "op": "<=",
+      "value": 0,
+      "got": -1.5999999999999943,
+      "status": "pass"
+    },
+    {
+      "id": "body_fits_bed",
+      "stage": "static",
+      "metric": "body_max_dim_mm",
+      "op": "<=",
+      "value": 145,
+      "got": 101.0,
+      "status": "pass"
+    },
+    {
+      "id": "lid_fits_bed",
+      "stage": "static",
+      "metric": "lid_max_dim_mm",
+      "op": "<=",
+      "value": 145,
+      "got": 89.0,
+      "status": "pass"
+    },
+    {
+      "id": "body_prints_unsupported",
+      "stage": "static",
+      "metric": "body_overhang_mm2",
+      "op": "<=",
+      "value": 40,
+      "got": 11.867009267322732,
+      "status": "pass"
+    },
+    {
+      "id": "lid_prints_unsupported",
+      "stage": "static",
+      "metric": "lid_overhang_mm2",
+      "op": "<=",
+      "value": 5,
+      "got": 0.0,
+      "status": "pass"
+    },
+    {
+      "id": "thinnest_wall",
+      "stage": "static",
+      "metric": "min_wall_mm",
+      "op": ">=",
+      "value": 1.2,
+      "got": 1.2,
+      "status": "pass"
+    },
+    {
+      "id": "total_mass",
+      "stage": "static",
+      "metric": "mass_total_g",
+      "op": "<=",
+      "value": 150,
+      "got": 118.94478526849409,
+      "status": "pass"
+    },
+    {
+      "id": "battery_life",
+      "stage": "model",
+      "metric": "autonomy_days",
+      "op": ">=",
+      "value": 30,
+      "got": 53.42842842842842,
+      "status": "pass"
+    },
+    {
+      "id": "field_link_at_1m",
+      "stage": "model",
+      "metric": "range_field_1m_m",
+      "op": ">=",
+      "value": 1000,
+      "got": 1584.8931924611131,
+      "status": "pass"
+    },
+    {
+      "id": "forest_link_at_1m",
+      "stage": "model",
+      "metric": "range_forest_1m_m",
+      "op": ">=",
+      "value": 200,
+      "got": 244.88504447660577,
+      "status": "pass"
+    }
+  ],
+  "metrics": {
+    "collision_count": 0,
+    "min_part_clearance_mm": 2.0,
+    "blocked_removals": 0,
+    "body_max_dim_mm": 101.0,
+    "lid_max_dim_mm": 89.0,
+    "body_overhang_mm2": 11.867009267322732,
+    "lid_overhang_mm2": 0.0,
+    "min_wall_mm": 1.2,
+    "outer_excess_mm": -1.5999999999999943,
+    "mass_total_g": 118.94478526849409,
+    "autonomy_days": 53.42842842842842,
+    "range_field_1m_m": 1584.8931924611131,
+    "range_forest_1m_m": 244.88504447660577,
+    "plastic_g": 42.94478526849409,
+    "energy_wh_per_day": 0.15984,
+    "outer_size_mm": [
+      101.0,
+      48.4,
+      38.0
+    ],
+    "range_field_ground_m": 158.4893192461113,
+    "range_field_3m_m": 4754.679577383336,
+    "range_forest_3m_m": 397.30634883526426
+  },
+  "predictions": [
+    {
+      "metric": "plastic_g",
+      "value": 42.94478526849409,
+      "measure": "weigh the printed body and lid"
+    },
+    {
+      "metric": "mass_total_g",
+      "value": 118.94478526849409,
+      "measure": "weigh the assembled node"
+    },
+    {
+      "metric": "energy_wh_per_day",
+      "value": 0.15984,
+      "measure": "average current over 24 h with a power profiler"
+    },
+    {
+      "metric": "range_field_1m_m",
+      "value": 1584.8931924611131,
+      "measure": "distance where packet delivery drops below 90 %, open field, antennas at 1 m"
+    },
+    {
+      "metric": "range_forest_1m_m",
+      "value": 244.88504447660577,
+      "measure": "same in dense forest"
+    },
+    {
+      "metric": "range_field_ground_m",
+      "value": 158.4893192461113,
+      "measure": "same with nodes lying on the ground"
+    }
+  ],
+  "notes": [
+    "All four bought parts are candidate library entries: sizes are typical values, not measured.",
+    "Wires are not modelled; the free space is the 21 mm between the end wall and the board.",
+    "No slicer is installed, so print time and supports come from a geometric overhang check only.",
+    "No seal against rain in v0; this version is for fit checks and dry tests."
+  ],
+  "artifacts": [
+    "out/body.step",
+    "out/body.stl",
+    "out/lid.step",
+    "out/lid_print_orientation.stl",
+    "out/assembly.md",
+    "out/assembly.png"
+  ]
+}

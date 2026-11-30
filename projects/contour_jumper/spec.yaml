@@ -1,0 +1,51 @@
+name: contour_jumper
+pack: garment
+summary: Cropped boxy black hooded jumper with off-white contour-line patches across the chest, back and sleeves.
+
+# PLACEHOLDER body, roughly a men's M. Replace with real tape measurements (cm).
+body:
+  chest: 96
+  shoulder_width: 44
+  neck: 38
+  upper_arm: 30
+  head: 57
+
+fabric: french_terry_320
+
+design:
+  colour: "#1d1d20"
+  ink: "#f1eee6"
+  artwork: contour_patches
+  chest_ease: 28          # boxy
+  length: 54              # cropped; the hem band adds 6 cm
+  shoulder_ext: 7         # dropped shoulder
+  shoulder_drop: 5.5
+  armhole_extra: 3
+  neck_half_width: 9.5
+  front_neck_depth: 9.5
+  back_neck_depth: 2.5
+  hood: true
+  sleeve_length: 50
+  sleeve_ease: 14
+  sleeve_hem_half: 13
+  seam_allowance: 1.0
+  hem_allowance: 1.0      # seam to the hem band
+  bands:
+    hem: {ratio: 0.85, height: 6}
+    cuff: {ratio: 0.75, height: 6}
+
+stages: [static, drape]
+criteria:
+  - {id: pieces_closed_and_valid, stage: static, metric: pieces_valid, op: "==", value: true}
+  - {id: shoulders_match,         stage: static, metric: shoulder_mismatch_cm, op: "<=", value: 0.2}
+  - {id: side_seams_match,        stage: static, metric: side_seam_mismatch_cm, op: "<=", value: 0.2}
+  - {id: sleeve_fits_armhole,     stage: static, metric: cap_minus_armhole_cm, op: between, value: [-0.5, 1.0]}
+  - {id: chest_ease,              stage: static, metric: chest_ease_cm, op: between, value: [24, 32]}
+  - {id: head_passes_neck,        stage: static, metric: neck_stretch_margin_cm, op: ">=", value: 2}
+  - {id: pieces_fit_fabric_width, stage: static, metric: widest_piece_cm, op: "<=", value: 148}
+  - {id: fabric_budget,           stage: static, metric: fabric_length_cm, op: "<=", value: 200}
+  - {id: hood_fits_neckline,      stage: static, metric: hood_neck_mismatch_cm, op: "<=", value: 0.5}
+  - {id: seams_close_on_body,     stage: drape,  metric: drape_seam_gap_max_cm, op: "<=", value: 0.5}
+  - {id: cloth_not_overstretched, stage: drape,  metric: drape_strain_p95, op: "<=", value: 0.2}
+  - {id: cloth_outside_body,      stage: drape,  metric: drape_body_penetration_cm, op: "<=", value: 0.1}
+  - {id: stays_on_shoulders,      stage: drape,  metric: drape_hem_z_min_cm, op: ">=", value: 60}

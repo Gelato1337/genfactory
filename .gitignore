@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# kept local, not part of the repo
+PLAN.md
+tools/
+packs/robot/
+projects/arm_frugal/
+projects/arm_custom/
+projects/hardware_run/
+projects/wavy_tee/
+projects/moodboard_2/

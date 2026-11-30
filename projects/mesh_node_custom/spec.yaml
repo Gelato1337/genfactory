@@ -1,0 +1,27 @@
+name: mesh_node_custom
+pack: hardware
+tier: custom
+summary: Sealed hanging pod with a bare cell and one custom PCB. Hangs nose-down from a line that doubles as the antenna.
+
+material: {name: nylon PA12 from a print service, density_g_cm3: 1.01, service_eur: 15}
+case: {max_outer: [145, 36, 36], min_wall: 1.2}
+
+power:
+  volts: 3.7
+  battery_wh: 12.2
+  usable_fraction: 0.7
+  currents_ma: {mic_and_classifier: 1.5, radio_listening: 0.1, events_and_heartbeats: 0.2}
+
+radio: {freq_mhz: 868, tx_dbm: 14, antenna_gain_dbi: 0, sensitivity_dbm: -129, fade_margin_db: 15}
+
+stages: [static, model]
+criteria:
+  - {id: no_collisions,        stage: static, metric: collision_count, op: "==", value: 0}
+  - {id: parts_clearance,      stage: static, metric: min_part_clearance_mm, op: ">=", value: 1.0}
+  - {id: assembly_order_works, stage: static, metric: blocked_removals, op: "==", value: 0}
+  - {id: inside_envelope,      stage: static, metric: outer_excess_mm, op: "<=", value: 0}
+  - {id: thinnest_wall,        stage: static, metric: min_wall_mm, op: ">=", value: 1.2}
+  - {id: total_mass,           stage: static, metric: mass_total_g, op: "<=", value: 110}
+  - {id: battery_life,         stage: model,  metric: autonomy_days, op: ">=", value: 30}
+  - {id: field_link_at_1m,     stage: model,  metric: range_field_1m_m, op: ">=", value: 1000}
+  - {id: forest_link_at_1m,    stage: model,  metric: range_forest_1m_m, op: ">=", value: 200}

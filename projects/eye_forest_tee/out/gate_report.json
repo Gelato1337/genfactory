@@ -1,0 +1,174 @@
+{
+  "project": "eye_forest_tee",
+  "spec_state": "draft",
+  "spec_sha256": "6b981e7535c2ae425b41f22ae1bf5c40d8ed979871872f78066330c6adbc3374",
+  "passed": true,
+  "criteria": [
+    {
+      "id": "pieces_closed_and_valid",
+      "stage": "static",
+      "metric": "pieces_valid",
+      "op": "==",
+      "value": true,
+      "got": true,
+      "status": "pass"
+    },
+    {
+      "id": "shoulders_match",
+      "stage": "static",
+      "metric": "shoulder_mismatch_cm",
+      "op": "<=",
+      "value": 0.2,
+      "got": 0.0,
+      "status": "pass"
+    },
+    {
+      "id": "side_seams_match",
+      "stage": "static",
+      "metric": "side_seam_mismatch_cm",
+      "op": "<=",
+      "value": 0.2,
+      "got": 0.0,
+      "status": "pass"
+    },
+    {
+      "id": "sleeve_fits_armhole",
+      "stage": "static",
+      "metric": "cap_minus_armhole_cm",
+      "op": "between",
+      "value": [
+        -0.5,
+        1.0
+      ],
+      "got": 0.0,
+      "status": "pass"
+    },
+    {
+      "id": "chest_ease",
+      "stage": "static",
+      "metric": "chest_ease_cm",
+      "op": "between",
+      "value": [
+        20,
+        28
+      ],
+      "got": 24.0,
+      "status": "pass"
+    },
+    {
+      "id": "head_passes_neck",
+      "stage": "static",
+      "metric": "neck_stretch_margin_cm",
+      "op": ">=",
+      "value": 2,
+      "got": 3.1238302041893036,
+      "status": "pass"
+    },
+    {
+      "id": "pieces_fit_fabric_width",
+      "stage": "static",
+      "metric": "widest_piece_cm",
+      "op": "<=",
+      "value": 148,
+      "got": 62.0,
+      "status": "pass"
+    },
+    {
+      "id": "fabric_budget",
+      "stage": "static",
+      "metric": "fabric_length_cm",
+      "op": "<=",
+      "value": 130,
+      "got": 109.28405135991463,
+      "status": "pass"
+    },
+    {
+      "id": "seams_close_on_body",
+      "stage": "drape",
+      "metric": "drape_seam_gap_max_cm",
+      "op": "<=",
+      "value": 0.5,
+      "got": 0.05017271570116525,
+      "status": "pass"
+    },
+    {
+      "id": "cloth_not_overstretched",
+      "stage": "drape",
+      "metric": "drape_strain_p95",
+      "op": "<=",
+      "value": 0.2,
+      "got": 0.11613135490477286,
+      "status": "pass"
+    },
+    {
+      "id": "cloth_outside_body",
+      "stage": "drape",
+      "metric": "drape_body_penetration_cm",
+      "op": "<=",
+      "value": 0.1,
+      "got": 0.0,
+      "status": "pass"
+    },
+    {
+      "id": "stays_on_shoulders",
+      "stage": "drape",
+      "metric": "drape_hem_z_min_cm",
+      "op": ">=",
+      "value": 60,
+      "got": 71.26736676718991,
+      "status": "pass"
+    }
+  ],
+  "metrics": {
+    "pieces_valid": true,
+    "shoulder_mismatch_cm": 0.0,
+    "side_seam_mismatch_cm": 0.0,
+    "cap_minus_armhole_cm": 0.0,
+    "hem_step_at_seams_cm": 0.0,
+    "wave_min_radius_cm": 999.0,
+    "chest_ease_cm": 24.0,
+    "neck_stretch_margin_cm": 3.1238302041893036,
+    "fabric_length_cm": 109.28405135991463,
+    "widest_piece_cm": 62.0,
+    "waves_around_body": 0,
+    "waves_around_sleeve": 0,
+    "sleeve_cap_height_cm": 8.28395318669542,
+    "neckband_cut_length_cm": 41.31173513350839,
+    "garment_chest_cm": 120.0,
+    "a4_pages": 20,
+    "drape_seam_gap_max_cm": 0.05017271570116525,
+    "drape_strain_p95": 0.11613135490477286,
+    "drape_strain_max": 0.5623370266942687,
+    "drape_hem_z_min_cm": 71.26736676718991,
+    "drape_body_penetration_cm": 0.0,
+    "drape_vertices": 4634,
+    "drape_triangles": 8802
+  },
+  "predictions": [
+    {
+      "metric": "chest_flat_cm",
+      "value": 60.0,
+      "measure": "lay the sewn garment flat, measure across at the underarms"
+    },
+    {
+      "metric": "fabric_length_cm",
+      "value": 109.28405135991463,
+      "measure": "fabric length actually used"
+    }
+  ],
+  "notes": [
+    "Body measurements are placeholders; replace them before cutting real fabric.",
+    "Fabric 'cotton_jersey_240' is a candidate entry: stretch and width are typical values, not measured.",
+    "The drape is a coarse in-house simulation and leaves out the hood, cuffs, hem band and neckband."
+  ],
+  "artifacts": [
+    "out/pattern_A4_tiled.pdf",
+    "out/pattern_full_size.svg",
+    "out/cutting_layout.png",
+    "out/sewing.md",
+    "out/print_body.png",
+    "out/print_sleeve.png",
+    "out/drape.png",
+    "out/drape.obj"
+  ]
+}
